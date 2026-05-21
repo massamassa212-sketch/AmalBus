@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amal Bus | Transport Urbain à Agadir</title>
+    <meta name="description"
+        content="Réservez vos billets de bus en ligne avec Amal Bus. Transport urbain professionnel, rapide et sécurisé à Agadir.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-bus"></i>
+                </div>
+                <div class="logo-text">
+                    <h3>Amal<span class="bus-brand">bus</span></h3>
+                    <span class="subtitle">AGADIR MOBILITÉ</span>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Accuiel</a></li>
+                <li><a href="#tracking">Live Tracking</a></li>
+                <li><a href="#" id="open-driver-modal-btn" class="special-link">Chauffeur</a></li>
+                <li><a href="#" id="open-admin-modal-btn" class="special-link">Chauffeurs en service</a></li>
+                <li><a href="#" id="open-contact-modal-btn">Contact</a></li>
+                <li><a href="#" id="open-student-modal-btn" class="student-btn"><i class="fa-solid fa-id-card"></i>
+                        Carte Étudiant</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Voyagez à Agadir avec <span class="highlight">Amal Bus</span></h1>
+                <p>Votre partenaire de confiance pour un transport urbain moderne, rapide et confortable. Achetez vos
+                    billets en ligne et profitez de la ville du soleil.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('reserver')">Acheter un billet</button>
+                </div>
+            </div>
+            <div class="hero-image-wrapper">
+                <img src="./assets/hero_bus.png" alt="Amal Bus Agadir Transport" class="hero-img" id="hero-main-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="reserver" class="booking-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Acheter un Billet</h2>
+                <p>Réservez en quelques clics et payez par PayPal ou en espèces (Cash).</p>
+            </div>
+
+            <div class="booking-card">
+                <form id="booking-form">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="ligne"><i class="fa-solid fa-route"></i> Ligne</label>
+                            <select id="ligne" required>
+                                <option value="" disabled selected>Choisir une ligne</option>
+                                <option value="Ligne 1">Ligne 1 </option>
+                                <option value="Ligne 2">Ligne 2 </option>
+                                <option value="Ligne 3">Ligne 3 </option>
+                                <option value="Ligne 5">Ligne 5 </option>
+                                <option value="Ligne 6">Ligne 6 </option>
+                                <option value="Ligne 7">Ligne 7 </option>
+                                <option value="Ligne 8">Ligne 8 </option>
+                                <option value="Ligne 9">Ligne 9 </option>
+                                <option value="Ligne 11">Ligne 11 </option>
+                                <option value="Ligne 12">Ligne 12 </option>
+                                <option value="Ligne 13">Ligne 13 </option>
+                                <option value="Ligne 14">Ligne 14 </option>
+                                <option value="Ligne 15">Ligne 15 </option>
+                                <option value="Ligne 16">Ligne 16 </option>
+                                <option value="Ligne 20">Ligne 20 </option>
+                                <option value="Ligne 21">Ligne 21 </option>
+                                <option value="Ligne 22">Ligne 22 </option>
+                                <option value="Ligne 23">Ligne 23 </option>
+                                <option value="Ligne 26">Ligne 26 </option>
+                                <option value="Ligne 28">Ligne 28 </option>
+                                <option value="Ligne 37">Ligne 37 </option>
+                                <option value="Ligne 95">Ligne 95 </option>
+                                <option value="Ligne 97">Ligne 97 </option>
+                                <option value="Ligne 98">Ligne 98 </option>
+                                <option value="Ligne 31">Ligne 31 </option>
+                                <option value="Ligne 32">Ligne 32 </option>
+                                <option value="Ligne 33">Ligne 33 </option>
+                                <option value="Ligne 36">Ligne 36 </option>
+                                <option value="Ligne 38">Ligne 38 </option>
+                                <option value="Ligne 40">Ligne 40 </option>
+                                <option value="Ligne 43">Ligne 43 </option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="depart"><i class="fa-solid fa-location-dot"></i> Départ</label>
+                            <select id="depart" required>
+                                <option value="" disabled selected>Choisir une station</option>
+                                <option value="Wilaya">Wilaya (Centre-Ville)</option>
+                                <option value="Souk El Had">Souk El Had</option>
+                                <option value="Université">Université</option>
+                                <option value="Inezgane">Inezgane</option>
+                                <option value="Marina">Marina</option>
+                                <option value="Port">Port d'Agadir</option>
+                                <option value="Agadir Bay">Agadir Bay</option>
+                                <option value="Hay Mohammadi">Hay Mohammadi</option>
+                                <option value="Dcheira">Dcheira</option>
+                                <option value="Ait Melloul">Ait Melloul</option>
+                                <option value="Biougra">Biougra</option>
+                                <option value="Aourir">Aourir</option>
+                                <option value="Anza">Anza</option>
+                                <option value="Bensergao">Bensergao</option>
+                                <option value="Tikiouine">Tikiouine</option>
+                                <option value="Drarga">Drarga</option>
+                                <option value="Tilila">Tilila (Adrar)</option>
+                                <option value="Aéroport">Aéroport Al Massira</option>
+                                <option value="Taghazout">Taghazout</option>
+                                <option value="Tamri">Tamri</option>
+                                <option value="Ait Baha">Ait Baha</option>
+                                <option value="Oulad Teima">Oulad Teima</option>
+                                <option value="El Klea">El Klea (Kolea)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="arrivee"><i class="fa-solid fa-flag-checkered"></i> Arrivée</label>
+                            <select id="arrivee" required>
+                                <option value="" disabled selected>Choisir une station</option>
+                                <option value="Wilaya">Wilaya (Centre-Ville)</option>
+                                <option value="Souk El Had">Souk El Had</option>
+                                <option value="Université">Université</option>
+                                <option value="Inezgane">Inezgane</option>
+                                <option value="Marina">Marina</option>
+                                <option value="Port">Port d'Agadir</option>
+                                <option value="Agadir Bay">Agadir Bay</option>
+                                <option value="Hay Mohammadi">Hay Mohammadi</option>
+                                <option value="Dcheira">Dcheira</option>
+                                <option value="Ait Melloul">Ait Melloul</option>
+                                <option value="Biougra">Biougra</option>
+                                <option value="Aourir">Aourir</option>
+                                <option value="Anza">Anza</option>
+                                <option value="Bensergao">Bensergao</option>
+                                <option value="Tikiouine">Tikiouine</option>
+                                <option value="Drarga">Drarga</option>
+                                <option value="Tilila">Tilila (Adrar)</option>
+                                <option value="Aéroport">Aéroport Al Massira</option>
+                                <option value="Taghazout">Taghazout</option>
+                                <option value="Tamri">Tamri</option>
+                                <option value="Ait Baha">Ait Baha</option>
+                                <option value="Oulad Teima">Oulad Teima</option>
+                                <option value="El Klea">El Klea (Kolea)</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="date"><i class="fa-solid fa-calendar-days"></i> Date du trajet</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="heure"><i class="fa-solid fa-clock"></i> Heure du trajet</label>
+                            <select id="heure" required>
+                                <option value="" disabled selected>Choisir l'heure</option>
+                                <option value="06:00">06:00</option>
+                                <option value="07:00">07:00</option>
+                                <option value="08:00">08:00</option>
+                                <option value="09:00">09:00</option>
+                                <option value="10:00">10:00</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="15:00">15:00</option>
+                                <option value="16:00">16:00</option>
+                                <option value="17:00">17:00</option>
+                                <option value="18:00">18:00</option>
+                                <option value="19:00">19:00</option>
+                                <option value="20:00">20:00</option>
+                                <option value="21:00">21:00</option>
+                                <option value="22:00">22:00</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="quantite"><i class="fa-solid fa-ticket"></i> Nombre de billets</label>
+                            <input type="number" id="quantite" min="1" max="10" value="1" required>
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="payment-selection">
+                        <h3>Moyen de paiement</h3>
+                        <div class="payment-options">
+                            <label class="payment-option paypal-option">
+                                <input type="radio" name="payment" value="paypal" required>
+                                <div class="option-content">
+                                    <i class="fa-brands fa-paypal"></i>
+                                    <span>PayPal</span>
+                                </div>
+                            </label>
+                            <label class="payment-option cmi-option">
+                                <input type="radio" name="payment" value="cmi" required>
+                                <div class="option-content">
+                                    <i class="cmi-logo-text">CMI</i>
+                                    <span>CMI Maroc</span>
+                                </div>
+                            </label>
+                            <label class="payment-option visa-option">
+                                <input type="radio" name="payment" value="visa" required>
+                                <div class="option-content">
+                                    <i class="fa-brands fa-cc-visa"></i>
+                                    <span>VISA</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="price-summary hidden-summary">
+                        <span>Total à payer:</span>
+                        <span id="total-price" class="price-amount">4.00 DHS</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary submit-btn" id="submit-booking">Valider & Générer mon
+                        billet</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Tracking Section -->
+    <section id="tracking" class="tracking-section">
+        <div class="container container-tracking">
+            <div class="section-title">
+                <h2>Suivi en <span class="highlight">Direct</span></h2>
+                <p>Visualisez la position de nos bus en temps réel et les itinéraires de toutes nos lignes.</p>
+            </div>
+
+            <div class="tracking-container">
+                <div class="tracking-sidebar">
+                    <div class="sidebar-header">
+                        <i class="fa-solid fa-satellite-dish live-icon"></i>
+                        <span>Système GPS Live</span>
+                    </div>
+                    <div class="line-selector" id="tracking-line-selector">
+                        <button class="line-btn active" data-line="all">
+                            <div class="btn-info">
+                                <b>Toutes les Lignes</b>
+                                <span class="v-status">Total: 31 Bus</span>
+                            </div>
+                        </button>
+                        <button class="line-btn" data-line="L20">
+                            <div class="btn-info">
+                                <b>Ligne 20 (KOLEA)</b>
+                                <span class="v-status on-time">À l'heure • ETA: 4 min</span>
+                            </div>
+                        </button>
+                        <button class="line-btn" data-line="L23">
+                            <div class="btn-info">
+                                <b>Ligne 23 (Lamzar)</b>
+                                <span class="v-status delayed">Retardé (8 min)</span>
+                            </div>
+                        </button>
+                        <button class="line-btn" data-line="L26">
+                            <div class="btn-info">
+                                <b>Ligne 26 (Al Wilaya)</b>
+                                <span class="v-status on-time">À l'heure • ETA: 2 min</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="stop-list-mini" id="eta-list">
+                        <h4>Les Places</h4>
+                        <div class="eta-item"><span>Place Inezgane</span> </div>
+                        <div class="eta-item"><span>Place Al Amal</span> </div>
+                        <div class="eta-item"><span>Gare Routière Inzegane</span> </div>
+                    </div>
+                </div>
+                <div class="map-wrapper shadow-premium">
+                    <div id="bus-map"></div>
+                    <div class="map-overlay-info">
+                        <div class="live-pulse"></div>
+                        <span>Mise à jour en direct : <b id="live-time">--:--</b></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Gallery Section -->
+    <section id="galerie" class="gallery-section" style="padding: 80px 0 80px 0; background-color: transparent;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Notre Flotte</h2>
+                <p>Voyagez à bord de nos bus spacieux, confortables et modernes.</p>
+            </div>
+
+            <div class="gallery-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
+                <div class="gallery-item"
+                    style="border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md);">
+                    <img src="./assets/bus_boarding.png" alt="Embarquement Amal Bus"
+                        style="width: 100%; height: 280px; object-fit: cover; transition: transform 0.3s ease; display: block;"
+                        onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+                <div class="gallery-item"
+                    style="border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md);">
+                    <img src="./assets/bus_driving.png" alt="Vue sur la ville Amal Bus"
+                        style="width: 100%; height: 280px; object-fit: cover; transition: transform 0.3s ease; display: block;"
+                        onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+                <div class="gallery-item"
+                    style="border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md);">
+                    <img src="./assets/bus_interior.png" alt="Intérieur de bus Amal Bus"
+                        style="width: 100%; height: 280px; object-fit: cover; transition: transform 0.3s ease; display: block;"
+                        onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Une flotte <span class="highlight">moderne</span> et <span
+                        style="color: #00A9B4;">confortable</span></h2>
+                <p>Nos bus nouvelle génération sont équipés pour vous offrir le meilleur confort de voyage.
+                    Climatisation, WiFi gratuit, accessibilité pour tous : voyagez sereinement dans la région d'Agadir.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-wifi"></i>
+                    </div>
+                    <span>WiFi Gratuit</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-wheelchair"></i>
+                    </div>
+                    <span>Accessibilité PMR</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <span>Climatisation</span>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span>Sécurité renforcée</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Branding -->
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fa-solid fa-bus"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h3 style="color: white;">Amal<span class="bus-brand">bus</span></h3>
+                            <span class="subtitle" style="color: #cbd5e1;">AGADIR MOBILITÉ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 1: Liens Rapides -->
+                <div class="footer-links">
+                    <h4>LIENS RAPIDES</h4>
+                    <div class="footer-line"></div>
+                    <ul>
+                        <li><a href="reseau.html">Plan du réseau</a></li>
+                        <li><a href="horaires.html">Horaires & Tarifs</a></li>
+
+                    </ul>
+                </div>
+
+                <!-- Column 2: Entreprise -->
+                <div class="footer-links">
+                    <h4>ENTREPRISE</h4>
+                    <div class="footer-line"></div>
+                    <ul>
+                        <li><a href="about.html">À propos de nous</a></li>
+                        <li><a href="news.html">Actualités</a></li>
+                        <li><a href="careers.html">Rejoindre l'équipe</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Support -->
+                <div class="footer-links">
+                    <h4>SUPPORT & AIDE</h4>
+                    <div class="footer-line"></div>
+                    <ul>
+                        <li><a href="faq.html">Foire aux questions</a></li>
+                        <li><a href="conditions.html">Conditions générales</a></li>
+
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact Info -->
+                <div class="footer-links">
+                    <h4>CONTACT</h4>
+                    <div class="footer-line"></div>
+                    <ul>
+                        <li><a href="tel:+212528123456"><i class="fa-solid fa-phone"></i> +212 528 123 456</a></li>
+                        <li><a href="mailto:contact@amalbus.ma"><i class="fa-solid fa-envelope"></i>
+                                contact@amalbus.ma</a></li>
+                    </ul>
+                </div>
+
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Amal Bus Agadir. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hidden QR Code container for PDF generation -->
+    <div id="qrcode-hidden" style="position: absolute; left: -9999px; top: -9999px;"></div>
+
+    <!-- Student Registration Modal -->
+    <div class="modal-overlay" id="student-reg-modal">
+        <div class="ticket-card student-reg-card">
+            <button class="close-modal" id="close-student-btn" style="color: #666;"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <div class="ticket-header" style="background: var(--primary); padding: 10px 15px;">
+                <h3 style="margin: 0; font-size: 1.1rem;">Inscription Étudiant</h3>
+                <p style="font-size: 0.75rem; margin-top: 0; opacity: 0.9;">Abonnement mensuel rapide et sécurisé</p>
+            </div>
+            <div class="ticket-body" style="background: white; padding: 15px 20px;">
+                <form id="student-reg-form" class="compact-form">
+                    <div class="form-row-2">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-user"></i> Nom</label>
+                            <input type="text" id="reg-nom" placeholder="Nom"
+                                pattern="[a-zA-Z\sàâäéèêëïîôöùûüçÀÂÄÉÈÊËÏÎÔÖÙÛÜÇ]*"
+                                title="Veuillez entrer uniquement des lettres." required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-user-tag"></i> Prénom</label>
+                            <input type="text" id="reg-prenom" placeholder="Prénom"
+                                pattern="[a-zA-Z\sàâäéèêëïîôöùûüçÀÂÄÉÈÊËÏÎÔÖÙÛÜÇ]*"
+                                title="Veuillez entrer uniquement des lettres." required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-envelope"></i> Email</label>
+                            <input type="email" id="reg-email" placeholder="Email" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-lock"></i> Mot de passe</label>
+                            <input type="password" id="reg-pass" placeholder="Mot de passe" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-id-card"></i> N° Carte ID</label>
+                            <input type="number" id="reg-carte" placeholder="Ex: 12345678" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-map-location-dot"></i> Région</label>
+                            <select id="reg-region" required>
+                                <option value="" disabled selected>Région...</option>
+                                <option value="Agadir">Agadir Centre</option>
+                                <option value="Inezgane">Inezgane</option>
+                                <option value="Ait Melloul">Ait Melloul</option>
+                                <option value="Biougra">Biougra</option>
+                                <option value="Tikiouine">Tikiouine</option>
+                                <option value="Anza">Anza</option>
+                                <option value="Bensergao">Bensergao</option>
+                                <option value="Drarga">Drarga</option>
+                                <option value="El Klea">El Klea (Kolea)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-venus-mars"></i> Sexe</label>
+                            <select id="reg-sexe" required>
+                                <option value="" disabled selected>Sexe...</option>
+                                <option value="Homme">Homme</option>
+                                <option value="Femme">Femme</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-money-bill-wave"></i> Montant (DHS)</label>
+                            <input type="number" id="reg-montant" value="90" step="1" required
+                                style="font-weight: 700; color: var(--primary);">
+                        </div>
+                    </div>
+
+                    <div class="payment-selection-compact" style="margin-top: 15px;">
+                        <label
+                            style="font-weight: 700; font-size: 0.8rem; margin-bottom: 8px; display: block; color: var(--secondary);">Moyen
+                            de paiement rapide</label>
+                        <div class="compact-payment-grid">
+                            <label class="compact-method">
+                                <input type="radio" name="student-payment" value="visa" checked required>
+                                <div class="method-inner">
+                                    <i class="fa-brands fa-cc-visa"></i>
+                                    <span class="tiny-label">Visa</span>
+                                </div>
+                            </label>
+                            <label class="compact-method">
+                                <input type="radio" name="student-payment" value="cmi" required>
+                                <div class="method-inner">
+                                    <i class="cmi-logo-text-sm">CMI</i>
+                                    <span class="tiny-label">CMI</span>
+                                </div>
+                            </label>
+                            <label class="compact-method">
+                                <input type="radio" name="student-payment" value="paypal" required>
+                                <div class="method-inner">
+                                    <i class="fa-brands fa-paypal"></i>
+                                    <span class="tiny-label">PayPal</span>
+                                </div>
+                            </label>
+                            <label class="compact-method">
+                                <input type="radio" name="student-payment" value="stripe" required>
+                                <div class="method-inner">
+                                    <i class="fa-brands fa-stripe"></i>
+                                    <span class="tiny-label">Stripe</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 20px;">Régler &
+                        S'inscrire</button>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay for PayPal etc -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loading-text">Traitement en cours...</p>
+    </div>
+
+    <!-- Payment Card Modal -->
+    <div class="modal-overlay" id="payment-card-modal">
+        <div class="payment-card-box">
+            <div class="payment-card-header">
+                <div class="payment-card-title">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Paiement Sécurisé</span>
+                </div>
+                <button class="close-modal-circle" id="close-payment-card-modal" title="Annuler">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="card-preview-strip" id="card-preview-strip">
+                <div class="card-preview-chip"><i class="fa-solid fa-microchip"></i></div>
+                <div class="card-preview-info">
+                    <span id="preview-card-number">•••• •••• •••• ••••</span>
+                    <div class="card-preview-bottom">
+                        <span id="preview-card-name">NOM DU PORTEUR</span>
+                        <span id="preview-card-expiry">MM/AAAA</span>
+                    </div>
+                </div>
+                <div class="card-brand-icon" id="card-brand-icon"><i class="fa-brands fa-cc-visa"></i></div>
+            </div>
+
+            <form id="payment-card-form" class="payment-card-form" novalidate>
+                <div class="pf-group">
+                    <label for="card-holder">Nom du porteur de la carte</label>
+                    <input type="text" id="card-holder" placeholder="NOM DU PORTEUR DE LA CARTE" autocomplete="cc-name"
+                        pattern="[a-zA-Z\sàâäéèêëïîôöùûüçÀÂÄÉÈÊËÏÎÔÖÙÛÜÇ]*"
+                        title="Veuillez entrer uniquement des lettres." required>
+                </div>
+                <div class="pf-group">
+                    <label for="card-number">Numéro de carte de paiement</label>
+                    <div class="card-number-wrap">
+                        <input type="text" id="card-number" placeholder="NUMÉRO DE CARTE DE PAIEMENT" maxlength="19"
+                            autocomplete="cc-number" required>
+                        <i class="fa-brands fa-cc-visa card-type-icon" id="card-type-icon"></i>
+                    </div>
+                </div>
+                <div class="pf-row">
+                    <div class="pf-group">
+                        <label>Date d'expiration</label>
+                        <div class="expiry-row">
+                            <select id="card-expiry-month" required>
+                                <option value="01">01</option>
+                                <option value="02">02</option>
+                                <option value="03">03</option>
+                                <option value="04">04</option>
+                                <option value="05">05</option>
+                                <option value="06">06</option>
+                                <option value="07">07</option>
+                                <option value="08">08</option>
+                                <option value="09">09</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                            </select>
+                            <select id="card-expiry-year" required>
+                                <option value="2026">2026</option>
+                                <option value="2027">2027</option>
+                                <option value="2028">2028</option>
+                                <option value="2029">2029</option>
+                                <option value="2030">2030</option>
+                                <option value="2031">2031</option>
+                                <option value="2032">2032</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="pf-group">
+                        <label for="card-cvv">Code de vérification <a href="#" class="cvv-help"
+                                title="Les 3 derniers chiffres au dos de votre carte">?</a></label>
+                        <input type="password" id="card-cvv" placeholder="•••" maxlength="4" autocomplete="cc-csc"
+                            required>
+                    </div>
+                </div>
+                <label class="terms-check">
+                    <input type="checkbox" id="card-terms" required>
+                    <span>Confirmer l'acceptation des <a href="#">conditions générales d'utilisation du
+                            service</a></span>
+                </label>
+                <p class="confidentiality-note"><i class="fa-solid fa-shield-halved"></i> Les informations sur le
+                    paiement vous concernant resteront confidentielles.</p>
+                <button type="submit" class="btn btn-primary btn-block pay-submit-btn" id="pay-submit-btn">
+                    <i class="fa-solid fa-lock"></i> Confirmer le paiement
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Modal Overlay -->
+    <div class="modal-overlay" id="contact-modal">
+        <div class="contact-content-box" style="position: relative; max-width: 600px; width: 95%; margin: auto;">
+            <button class="close-modal" id="close-contact-modal-btn"><i class="fa-solid fa-xmark"></i></button>
+            <div class="contact-header">
+                <h2><i class="fa-regular fa-comments"
+                        style="opacity: 0.2; position: absolute; font-size: 3rem; top: -10px; left: -10px; z-index: 0;"></i>
+                    <span style="position: relative; z-index: 1;">Nous Contacter</span>
+                </h2>
+                <p style="margin-top: 15px; color: rgba(255,255,255,0.8);">Notre équipe est à votre disposition pour
+                    toute demande ou réclamation.</p>
+            </div>
+            <div class="contact-form-container">
+                <form class="smart-contact-form" id="contact-form-submit">
+                    <div class="form-row">
+                        <input type="text" placeholder="Nom *" required>
+                        <input type="text" placeholder="Prénom *" required>
+                    </div>
+                    <div class="form-row">
+                        <input type="tel" placeholder="Téléphone">
+                        <input type="email" placeholder="Email *" required>
+                    </div>
+                    <div class="form-row">
+                        <select required>
+                            <option value="" disabled selected>Demande d'information</option>
+                            <option value="abonnement">Informations sur l'abonnement</option>
+                            <option value="horaire">Horaires & Trajets</option>
+                            <option value="reclamation">Réclamation</option>
+                            <option value="autre">Autre demande</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <textarea placeholder="Votre message *" required rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-submit-contact">Envoyer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Driver Interface Modal -->
+    <div class="modal-overlay" id="driver-modal">
+        <div class="driver-card">
+            <button class="close-modal driver-close-btn" id="close-driver-modal"><i
+                    class="fa-solid fa-xmark"></i></button>
+
+            <!-- ── LOGIN PANEL ── -->
+            <div id="driver-login-panel">
+                <div class="driver-card-header">
+                    <div class="driver-profile-img-login generic-profile">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h3>Interface Chauffeur</h3>
+                    <p>Connectez-vous avec votre matricule</p>
+                </div>
+                <div class="driver-login-body">
+                    <div class="driver-input-group">
+                        <label><i class="fa-solid fa-id-badge"></i> Matricule / ID</label>
+                        <input type="text" id="driver-matricule-input" placeholder="Ex: AM104" autocomplete="off">
+                    </div>
+                    <div id="driver-login-error" class="driver-error-msg" style="display:none;">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Matricule introuvable. Vérifiez votre ID.
+                    </div>
+                    <button class="btn-driver-primary" id="driver-login-btn">
+                        <i class="fa-solid fa-right-to-bracket"></i> Se connecter
+                    </button>
+                    <p class="driver-hint">Matricules test : AM104, AM092, AM115, AM088</p>
+                </div>
+            </div>
+
+            <!-- ── DASHBOARD PANEL ── -->
+            <div id="driver-dashboard-panel" style="display:none;">
+                <div class="driver-card-header">
+                    <div class="driver-profile-wrapper">
+                        <div class="driver-profile-img generic-profile" id="driver-profile-pic">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <div class="status-indicator online"></div>
+                    </div>
+                    <div class="driver-info-header">
+                        <h3 id="driver-welcome-name">Bienvenue</h3>
+                        <div class="header-meta">
+                            <span id="driver-badge-id" class="driver-id-badge">--</span>
+                            <span class="driver-rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="driver-dashboard-body">
+
+                    <!-- Service Info Card -->
+                    <div class="driver-service-card">
+                        <div class="driver-service-row full">
+                            <span class="ds-label"><i class="fa-solid fa-route"></i> Ligne assignée</span>
+                            <span class="ds-value" id="d-ligne">--</span>
+                        </div>
+                        <div class="driver-service-row-2">
+                            <div class="driver-service-item">
+                                <span class="ds-label"><i class="fa-solid fa-play"></i> Début</span>
+                                <span class="ds-value" id="d-debut">--:--</span>
+                            </div>
+                            <div class="driver-service-item">
+                                <span class="ds-label"><i class="fa-solid fa-stop"></i> Fin</span>
+                                <span class="ds-value" id="d-fin">--:--</span>
+                            </div>
+                        </div>
+                        <div class="driver-service-row full">
+                            <span class="ds-label"><i class="fa-solid fa-circle-dot"></i> Statut</span>
+                            <span id="d-statut" class="driver-statut-badge inactif">
+                                <i class="fa-solid fa-circle"></i> Inactif
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- GPS -->
+                    <div class="driver-gps-box">
+                        <div class="live-pulse"></div>
+                        <span>GPS en direct : <code id="driver-coords">30.4222, -9.5936</code></span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <button class="btn-driver-primary" id="start-shift">
+                        <i class="fa-solid fa-play"></i> Débuter le service
+                    </button>
+                    <button class="btn-driver-stop" id="stop-shift" style="display:none;">
+                        <i class="fa-solid fa-stop"></i> Terminer le service
+                    </button>
+
+
+
+                    <!-- Logout -->
+                    <button class="btn-driver-logout" id="driver-logout-btn">
+                        <i class="fa-solid fa-right-from-bracket"></i> Déconnexion
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div class="modal-overlay" id="admin-modal">
+        <div class="ticket-card" style="max-width: 900px; background: white; color: var(--secondary);">
+            <button class="close-modal" id="close-admin-modal"><i class="fa-solid fa-xmark"></i></button>
+            <div class="ticket-header"
+                style="background: var(--secondary); display: flex; justify-content: flex-start; align-items: center; gap: 20px;">
+                <div class="admin-badges">
+                    <span class="badge"
+                        style="display: inline-block; padding: 5px 10px; border-radius: 5px; background: #10b981; color: white; font-weight: bold; font-size: 0.8rem;">31
+                        Bus En Ligne</span>
+                    <span class="badge"
+                        style="display: inline-block; padding: 5px 10px; border-radius: 5px; background: #ef4444; color: white; font-weight: bold; font-size: 0.8rem;">7
+                        Alertes</span>
+                </div>
+                <div>
+                    <h3 style="margin:0;">Dashboard d'Administration</h3>
+                    <p style="font-size: 0.8rem; opacity: 0.7;">Gestion de la Flotte & Itinéraires</p>
+                </div>
+            </div>
+            <div class="ticket-body" style="padding: 20px;">
+                <div class="admin-grid">
+                    <div class="admin-table-container" style="max-height: 480px; overflow-y: auto;">
+                        <table class="admin-table">
+                            <thead style="position: sticky; top: 0; background: white; z-index: 1;">
+                                <tr>
+                                    <th>Bus ID</th>
+                                    <th>Ligne</th>
+                                    <th>Trajet</th>
+                                    <th>Chauffeur</th>
+                                    <th>Carburant</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#AM-101</td>
+                                    <td>Ligne 1</td>
+                                    <td>Hassan II → Al Batoir</td>
+                                    <td>Youssef K.</td>
+                                    <td>84%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-102</td>
+                                    <td>Ligne 2</td>
+                                    <td>Wilaya → Hay Mohammadi</td>
+                                    <td>Ahmed B.</td>
+                                    <td>71%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-103</td>
+                                    <td>Ligne 3</td>
+                                    <td>Wilaya → Houda</td>
+                                    <td>Hassan T.</td>
+                                    <td>65%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-105</td>
+                                    <td>Ligne 5</td>
+                                    <td>Wilaya → Drarga</td>
+                                    <td>Karim L.</td>
+                                    <td>92%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-106</td>
+                                    <td>Ligne 6</td>
+                                    <td>Université → Inezgane</td>
+                                    <td>Omar S.</td>
+                                    <td>58%</td>
+                                    <td><span class="status-warn">Retard (3m)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-107</td>
+                                    <td>Ligne 7</td>
+                                    <td>Université → Bensergao</td>
+                                    <td>Brahim R.</td>
+                                    <td>78%</td>
+                                    <td><span class="status-warn">Retard (6m)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-108</td>
+                                    <td>Ligne 8</td>
+                                    <td>Souk El Had → Anza</td>
+                                    <td>Khalid M.</td>
+                                    <td>45%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-109</td>
+                                    <td>Ligne 9</td>
+                                    <td>Inezgane → Drarga</td>
+                                    <td>Rachid F.</td>
+                                    <td>32%</td>
+                                    <td><span class="status-warn">Retard (5m)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-111</td>
+                                    <td>Ligne 11</td>
+                                    <td>Wilaya → Inezgane</td>
+                                    <td>Mustapha A.</td>
+                                    <td>15%</td>
+                                    <td><span class="status-error" style="color:#ef4444;font-weight:bold;">En
+                                            panne</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-112</td>
+                                    <td>Ligne 12</td>
+                                    <td>Marina → Tikiouine</td>
+                                    <td>Samir H.</td>
+                                    <td>88%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-113</td>
+                                    <td>Ligne 13</td>
+                                    <td>Inezgane → Ait Melloul</td>
+                                    <td>Nabil O.</td>
+                                    <td>62%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-114</td>
+                                    <td>Ligne 14</td>
+                                    <td>Inezgane → Kasbat Tahar</td>
+                                    <td>Aziz B.</td>
+                                    <td>74%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-115</td>
+                                    <td>Ligne 15</td>
+                                    <td>Tilila → Inezgane</td>
+                                    <td>Hamza L.</td>
+                                    <td>51%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-116</td>
+                                    <td>Ligne 16</td>
+                                    <td>Wilaya → Adrar</td>
+                                    <td>Fouad K.</td>
+                                    <td>43%</td>
+                                    <td><span class="status-warn">Retard (2m)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-120</td>
+                                    <td>Ligne 20</td>
+                                    <td>Inezgane → El Klea</td>
+                                    <td>Tarik N.</td>
+                                    <td>89%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-121</td>
+                                    <td>Ligne 21</td>
+                                    <td>Inezgane → El Klea</td>
+                                    <td>Amine D.</td>
+                                    <td>67%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-122</td>
+                                    <td>Ligne 22</td>
+                                    <td>Wilaya → Tikiouine</td>
+                                    <td>Yassine R.</td>
+                                    <td>55%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-123</td>
+                                    <td>Ligne 23</td>
+                                    <td>Inezgane → Lamzar</td>
+                                    <td>Driss M.</td>
+                                    <td>72%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-126</td>
+                                    <td>Ligne 26</td>
+                                    <td>Wilaya → Inezgane</td>
+                                    <td>Said A.</td>
+                                    <td>38%</td>
+                                    <td><span class="status-warn">Retard (7m)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-128</td>
+                                    <td>Ligne 28</td>
+                                    <td>Agadir Bay → Ait Taoukt</td>
+                                    <td>Hicham J.</td>
+                                    <td>81%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-131</td>
+                                    <td>Ligne 31</td>
+                                    <td>Souk El Had → Imimmiki</td>
+                                    <td>Lahcen B.</td>
+                                    <td>59%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-132</td>
+                                    <td>Ligne 32</td>
+                                    <td>Place Salam → Taghazout</td>
+                                    <td>Mehdi C.</td>
+                                    <td>94%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-136</td>
+                                    <td>Ligne 36</td>
+                                    <td>Inezgane → Oulad Teima</td>
+                                    <td>Adil Z.</td>
+                                    <td>46%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-137</td>
+                                    <td>Ligne 37</td>
+                                    <td>Inezgane → Aéroport</td>
+                                    <td>Jawad S.</td>
+                                    <td>83%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-138</td>
+                                    <td>Ligne 38</td>
+                                    <td>Inezgane → Haliopolis</td>
+                                    <td>Zakaria P.</td>
+                                    <td>29%</td>
+                                    <td><span class="status-error" style="color:#ef4444;font-weight:bold;">En
+                                            panne</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-140</td>
+                                    <td>Ligne 40</td>
+                                    <td>Inezgane → Biougra</td>
+                                    <td>Bilal T.</td>
+                                    <td>77%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-143</td>
+                                    <td>Ligne 43</td>
+                                    <td>Biougra → Ait Baha</td>
+                                    <td>Redouane H.</td>
+                                    <td>61%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-195</td>
+                                    <td>Ligne 95</td>
+                                    <td>Wilaya → Ait Melloul</td>
+                                    <td>Khalil F.</td>
+                                    <td>85%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-197</td>
+                                    <td>Ligne 97</td>
+                                    <td>Wilaya → Inezgane</td>
+                                    <td>Mouad L.</td>
+                                    <td>70%</td>
+                                    <td><span class="status-ok">À l'heure</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#AM-198</td>
+                                    <td>Ligne 98</td>
+                                    <td>Port → Inezgane</td>
+                                    <td>Otmane K.</td>
+                                    <td>53%</td>
+                                    <td><span class="status-warn">Retard (4m)</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loading-text">Traitement en cours...</p>
+    </div>
+
+
+
+    <!-- Scripts -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
